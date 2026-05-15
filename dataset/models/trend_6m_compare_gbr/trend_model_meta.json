@@ -1,0 +1,36 @@
+{
+  "horizon_days": 183,
+  "feature_columns": [
+    "height_cm",
+    "weight_kg",
+    "bmi",
+    "vital_capacity_ml",
+    "speed_agility_score",
+    "flex_strength_score",
+    "run_1000m_seconds",
+    "score_grade"
+  ],
+  "targets": [
+    "delta_bmi_6m",
+    "delta_endurance_sec_6m",
+    "delta_strength_6m"
+  ],
+  "metrics": {
+    "bmi_delta": {
+      "MAE": 0.5981467153191056,
+      "RMSE": 0.7793577208396417,
+      "R2": -0.17454945507867614
+    },
+    "endurance_sec_delta": {
+      "MAE": 39.30790259680527,
+      "RMSE": 45.58497190895814,
+      "R2": 0.4059063257309161
+    },
+    "strength_delta": {
+      "MAE": 2.623889314396389,
+      "RMSE": 3.051890143612273,
+      "R2": 0.49797856210613356
+    }
+  },
+  "model_type": "gbr"
+}

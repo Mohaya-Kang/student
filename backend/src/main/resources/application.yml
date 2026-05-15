@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: health-api
+  datasource:
+    # Java 只认 UTF-8，不能写 utf8mb4；库表仍可用 MySQL utf8mb4 排序规则
+    url: jdbc:mysql://127.0.0.1:3306/student_health?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    default-fetch-size: 100
+    default-statement-timeout: 30
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ChangeMeToAtLeast256BitsSecretKeyForHS512Algorithm!!}
+    expiration-ms: 86400000
+  ml:
+    # Python: cd ml && uvicorn ml_api:app --host 127.0.0.1 --port 5050
+    # 可用 ML_BASE_URL / ML_PREDICT_ENDPOINT 覆盖
+    base-url: ${ML_BASE_URL:${ML_PREDICT_ENDPOINT:http://127.0.0.1:5050}}
+    recommend-after-predict: ${ML_RECOMMEND_AFTER_PREDICT:true}
+  recommendation:
+    cleanup:
+      # 是否启用定时删除过期 recommendation_results（关闭则无任何定时删表）
+      enabled: ${REC_CLEANUP_ENABLED:true}
+      # 只保留最近 N 天内的推荐，更早的物理删除
+      retention-days: ${REC_CLEANUP_RETENTION_DAYS:30}
+      # 每天 04:00 执行（Spring cron，秒 分 时 日 月 周）
+      cron: ${REC_CLEANUP_CRON:0 0 4 * * ?}
+
+logging:
+  level:
+    com.student.health: INFO

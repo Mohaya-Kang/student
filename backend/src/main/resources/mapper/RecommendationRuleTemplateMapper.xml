@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.health.mapper.RecommendationRuleTemplateMapper">
+
+    <sql id="BaseColumns">
+        id, recommend_type AS recommendType, title, content, priority,
+        enabled, scenario_hint AS scenarioHint, sort_order AS sortOrder,
+        created_at AS createdAt
+    </sql>
+
+    <select id="selectEnabledOrdered" resultType="com.student.health.domain.entity.RecommendationRuleTemplate">
+        SELECT <include refid="BaseColumns"/>
+        FROM recommendation_rule_template
+        WHERE enabled = 1
+        ORDER BY sort_order ASC, priority DESC, id ASC
+    </select>
+
+    <select id="selectAllOrdered" resultType="com.student.health.domain.entity.RecommendationRuleTemplate">
+        SELECT <include refid="BaseColumns"/>
+        FROM recommendation_rule_template
+        ORDER BY sort_order ASC, priority DESC, id ASC
+    </select>
+
+    <select id="selectById" resultType="com.student.health.domain.entity.RecommendationRuleTemplate">
+        SELECT <include refid="BaseColumns"/> FROM recommendation_rule_template WHERE id = #{id}
+    </select>
+
+    <select id="countById" resultType="int">
+        SELECT COUNT(*) FROM recommendation_rule_template WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO recommendation_rule_template
+        (recommend_type, title, content, priority, enabled, scenario_hint, sort_order)
+        VALUES (#{recommendType}, #{title}, #{content}, #{priority},
+                #{enabled,jdbcType=TINYINT}, #{scenarioHint}, #{sortOrder})
+    </insert>
+
+    <update id="update">
+        UPDATE recommendation_rule_template SET
+            recommend_type = #{recommendType},
+            title = #{title},
+            content = #{content},
+            priority = #{priority},
+            enabled = #{enabled,jdbcType=TINYINT},
+            scenario_hint = #{scenarioHint},
+            sort_order = #{sortOrder}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM recommendation_rule_template WHERE id = #{id}
+    </delete>
+</mapper>

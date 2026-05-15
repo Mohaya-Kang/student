@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.health.mapper.ReportQueryMapper">
+
+    <sql id="OrgOnStudent">
+        <if test="collegePat != null">
+            AND LOWER(COALESCE(s.college,'')) LIKE #{collegePat}
+        </if>
+        <if test="classNo != null">
+            AND s.class_no = #{classNo}
+        </if>
+    </sql>
+
+    <sql id="DateOnH">
+        <if test="from != null">
+            AND h.measure_date &gt;= #{from}
+        </if>
+        <if test="to != null">
+            AND h.measure_date &lt;= #{to}
+        </if>
+    </sql>
+
+    <select id="aggregateByClassAllTime" resultType="com.student.health.dto.report.ReportClassAggRow">
+        SELECT s.class_no AS classNo,
+               COUNT(DISTINCT s.id) AS studentCount,
+               COUNT(h.id) AS healthRecordCount,
+               MAX(h.measure_date) AS lastMeasureDate
+        FROM student_info s
+        LEFT JOIN health_record h ON h.student_id = s.id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="OrgOnStudent"/>
+        GROUP BY s.class_no
+        ORDER BY (s.class_no IS NULL), s.class_no
+    </select>
+
+    <select id="aggregateByClassInMeasureRange" resultType="com.student.health.dto.report.ReportClassAggRow">
+        SELECT s.class_no AS classNo,
+               COUNT(DISTINCT s.id) AS studentCount,
+               COUNT(h.id) AS healthRecordCount,
+               MAX(h.measure_date) AS lastMeasureDate
+        FROM student_info s
+        INNER JOIN health_record h ON h.student_id = s.id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="DateOnH"/>
+        <include refid="OrgOnStudent"/>
+        GROUP BY s.class_no
+        ORDER BY (s.class_no IS NULL), s.class_no
+    </select>
+
+    <select id="aggregateByCollegeAllTime" resultType="com.student.health.dto.report.ReportCollegeAggRow">
+        SELECT s.college AS college,
+               COUNT(DISTINCT s.id) AS studentCount,
+               COUNT(h.id) AS healthRecordCount,
+               MAX(h.measure_date) AS lastMeasureDate
+        FROM student_info s
+        LEFT JOIN health_record h ON h.student_id = s.id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+          AND s.college IS NOT NULL AND TRIM(s.college) &lt;&gt; ''
+        <include refid="OrgOnStudent"/>
+        GROUP BY s.college
+        ORDER BY COUNT(DISTINCT s.id) DESC, s.college
+    </select>
+
+    <select id="aggregateByCollegeInMeasureRange" resultType="com.student.health.dto.report.ReportCollegeAggRow">
+        SELECT s.college AS college,
+               COUNT(DISTINCT s.id) AS studentCount,
+               COUNT(h.id) AS healthRecordCount,
+               MAX(h.measure_date) AS lastMeasureDate
+        FROM student_info s
+        INNER JOIN health_record h ON h.student_id = s.id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+          AND s.college IS NOT NULL AND TRIM(s.college) &lt;&gt; ''
+        <include refid="DateOnH"/>
+        <include refid="OrgOnStudent"/>
+        GROUP BY s.college
+        ORDER BY COUNT(DISTINCT s.id) DESC, s.college
+    </select>
+
+    <select id="countHealthRecordsInMeasureRange" resultType="long">
+        SELECT COUNT(h.id)
+        FROM health_record h
+        INNER JOIN student_info s ON s.id = h.student_id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="DateOnH"/>
+        <include refid="OrgOnStudent"/>
+    </select>
+
+    <select id="countDistinctStudentsWithRecordInMeasureRange" resultType="long">
+        SELECT COUNT(DISTINCT h.student_id)
+        FROM health_record h
+        INNER JOIN student_info s ON s.id = h.student_id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="DateOnH"/>
+        <include refid="OrgOnStudent"/>
+    </select>
+
+    <select id="countActiveStudentsFiltered" resultType="long">
+        SELECT COUNT(s.id)
+        FROM student_info s
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="OrgOnStudent"/>
+    </select>
+
+    <select id="countHealthRecordsForFilteredStudents" resultType="long">
+        SELECT COUNT(h.id)
+        FROM health_record h
+        INNER JOIN student_info s ON s.id = h.student_id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="OrgOnStudent"/>
+    </select>
+
+    <select id="listExportDetailRows" resultType="com.student.health.dto.report.ReportHealthExportRow">
+        SELECT s.student_no AS studentNo,
+               s.full_name AS fullName,
+               s.class_no AS classNo,
+               s.class_label AS classLabel,
+               s.college AS college,
+               s.gender AS gender,
+               h.measure_date AS measureDate,
+               h.bmi AS bmi,
+               h.height_cm AS heightCm,
+               h.weight_kg AS weightKg,
+               h.vital_capacity_ml AS vitalCapacityMl,
+               h.run_1000m_raw AS run1000mRaw,
+               h.run_1000m_seconds AS run1000mSeconds,
+               h.flex_strength_score AS flexStrengthScore,
+               h.speed_agility_score AS speedAgilityScore,
+               h.source_batch AS sourceBatch
+        FROM health_record h
+        INNER JOIN student_info s ON s.id = h.student_id
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <include refid="DateOnH"/>
+        <include refid="OrgOnStudent"/>
+        ORDER BY h.measure_date DESC, s.class_no, s.student_no, h.id DESC
+    </select>
+</mapper>

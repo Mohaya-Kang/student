@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "classNo": 201,
+      "fullName": "李四",
+      "gender": 2,
+      "heightCm": 162.5,
+      "weightKg": 52.5,
+      "bmi": 19.86,
+      "vitalCapacityMl": 2950,
+      "run1000mRaw": "4'00",
+      "run1000mSeconds": 240,
+      "flexStrengthScore": 14.5,
+      "speedAgilityScore": 202,
+      "measureDate": "2025-03-01",
+      "sourceBatch": "import-lisi-test"
+    }
+  ]
+}

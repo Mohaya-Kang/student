@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.health.mapper.StudentInfoMapper">
+
+    <sql id="BaseColumns">
+        id, class_no AS classNo, full_name AS fullName, student_no AS studentNo, gender,
+        college, major, class_label AS classLabel,
+        created_at AS createdAt, updated_at AS updatedAt, is_deleted AS isDeleted
+    </sql>
+
+    <sql id="BaseColumnsS">
+        s.id, s.class_no AS classNo, s.full_name AS fullName, s.student_no AS studentNo, s.gender,
+        s.college, s.major, s.class_label AS classLabel,
+        s.created_at AS createdAt, s.updated_at AS updatedAt, s.is_deleted AS isDeleted
+    </sql>
+
+    <select id="selectById" resultType="com.student.health.domain.entity.StudentInfo">
+        SELECT <include refid="BaseColumns"/> FROM student_info WHERE id = #{id}
+    </select>
+
+    <select id="selectByClassNoAndFullName" resultType="com.student.health.domain.entity.StudentInfo">
+        SELECT <include refid="BaseColumns"/>
+        FROM student_info
+        WHERE class_no = #{classNo} AND full_name = #{fullName}
+        LIMIT 1
+    </select>
+
+    <select id="selectActiveByStudentNo" resultType="com.student.health.domain.entity.StudentInfo">
+        SELECT <include refid="BaseColumns"/>
+        FROM student_info
+        WHERE LOWER(TRIM(student_no)) = LOWER(TRIM(#{studentNo}))
+          AND (is_deleted IS NULL OR is_deleted = 0)
+        LIMIT 1
+    </select>
+
+    <select id="countByStudentNo" resultType="int">
+        SELECT COUNT(*) FROM student_info WHERE student_no = #{studentNo}
+    </select>
+
+    <select id="countActiveStudents" resultType="long">
+        SELECT COUNT(*) FROM student_info WHERE (is_deleted IS NULL OR is_deleted = 0)
+    </select>
+
+    <sql id="SearchWhere">
+        WHERE (s.is_deleted IS NULL OR s.is_deleted = 0)
+        <if test="classNo != null">
+            AND s.class_no = #{classNo}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                LOWER(s.full_name) LIKE LOWER(CONCAT('%', #{keyword}, '%'))
+                OR LOWER(s.student_no) LIKE LOWER(CONCAT('%', #{keyword}, '%'))
+                OR (s.class_label IS NOT NULL AND LOWER(s.class_label) LIKE LOWER(CONCAT('%', #{keyword}, '%')))
+            )
+        </if>
+        <if test="college != null and college != ''">
+            AND (s.college IS NOT NULL AND LOWER(s.college) LIKE LOWER(CONCAT('%', #{college}, '%')))
+        </if>
+    </sql>
+
+    <select id="countSearch" resultType="long">
+        SELECT COUNT(*) FROM student_info s
+        <include refid="SearchWhere"/>
+    </select>
+
+    <select id="selectSearchPage" resultType="com.student.health.domain.entity.StudentInfo">
+        SELECT <include refid="BaseColumnsS"/>
+        FROM student_info s
+        <include refid="SearchWhere"/>
+        ORDER BY s.class_no ASC, s.full_name ASC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO student_info (class_no, full_name, student_no, gender, college, major, class_label, is_deleted)
+        VALUES (#{classNo}, #{fullName}, #{studentNo}, #{gender}, #{college}, #{major}, #{classLabel}, #{isDeleted})
+    </insert>
+</mapper>

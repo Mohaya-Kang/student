@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.health.mapper.PredictionResultMapper">
+
+    <sql id="BaseColumns">
+        id, student_id AS studentId, health_record_id AS healthRecordId,
+        model_name AS modelName, model_version AS modelVersion,
+        predicted_label AS predictedLabel, predicted_score AS predictedScore,
+        probability_json AS probabilityJson, feature_vector_json AS featureVectorJson,
+        inference_ms AS inferenceMs, status, error_message AS errorMessage,
+        created_at AS createdAt
+    </sql>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO prediction_results (
+            student_id, health_record_id, model_name, model_version,
+            predicted_label, predicted_score, probability_json, feature_vector_json,
+            inference_ms, status, error_message
+        ) VALUES (
+            #{studentId}, #{healthRecordId}, #{modelName}, #{modelVersion},
+            #{predictedLabel}, #{predictedScore}, #{probabilityJson}, #{featureVectorJson},
+            #{inferenceMs}, #{status}, #{errorMessage}
+        )
+    </insert>
+
+    <select id="selectByIdAndStudentId" resultType="com.student.health.domain.entity.PredictionResult">
+        SELECT <include refid="BaseColumns"/>
+        FROM prediction_results
+        WHERE id = #{id} AND student_id = #{studentId}
+        LIMIT 1
+    </select>
+
+    <select id="selectByStudentIdOrderCreatedDesc" resultType="com.student.health.domain.entity.PredictionResult">
+        SELECT <include refid="BaseColumns"/>
+        FROM prediction_results
+        WHERE student_id = #{studentId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectFirstByStudentIdAndHealthRecordIdAndStatusAndModelNameNot"
+            resultType="com.student.health.domain.entity.PredictionResult">
+        SELECT <include refid="BaseColumns"/>
+        FROM prediction_results
+        WHERE student_id = #{studentId}
+          AND health_record_id = #{healthRecordId}
+          AND status = #{status}
+          AND model_name &lt;&gt; #{excludeModelName}
+        ORDER BY created_at DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectFirstByStudentIdAndModelNameOrderCreatedDesc"
+            resultType="com.student.health.domain.entity.PredictionResult">
+        SELECT <include refid="BaseColumns"/>
+        FROM prediction_results
+        WHERE student_id = #{studentId}
+          AND model_name = #{modelName}
+        ORDER BY created_at DESC
+        LIMIT 1
+    </select>
+</mapper>

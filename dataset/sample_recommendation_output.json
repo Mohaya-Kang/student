@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-04-11T00:43:39",
+  "count": 4,
+  "recommendations": [
+    {
+      "student_id": 1,
+      "prediction_id": null,
+      "recommend_type": "exercise",
+      "title": "有氧耐力提升（规则：长跑/预测偏弱）",
+      "content": "{\n  \"title\": \"每周有氧提升计划（示例）\",\n  \"daily_outline\": [\n    {\n      \"day\": \"周一\",\n      \"activity\": \"慢跑或快走\",\n      \"duration_min\": 30,\n      \"note\": \"心率控制在最大心率的 60%~70%\"\n    },\n    {\n      \"day\": \"周三\",\n      \"activity\": \"慢跑 + 间歇跑\",\n      \"duration_min\": 35,\n      \"note\": \"间歇 1 分钟快跑 + 2 分钟恢复 × 6 组\"\n    },\n    {\n      \"day\": \"周五\",\n      \"activity\": \"游泳或骑行\",\n      \"duration_min\": 40,\n      \"note\": \"低冲击关节友好\"\n    },\n    {\n      \"day\": \"周日\",\n      \"activity\": \"长距离慢跑\",\n      \"duration_min\": 45,\n      \"note\": \"保持可对话强度\"\n    }\n  ],\n  \"warmup\": \"运动前 5~8 分钟动态热身（关节活动 + 慢跑）\",\n  \"cooldown\": \"运动后 5 分钟拉伸\"\n}",
+      "priority": 8,
+      "score": 0.85,
+      "meta_json": {
+        "plan": {
+          "title": "每周有氧提升计划（示例）",
+          "daily_outline": [
+            {
+              "day": "周一",
+              "activity": "慢跑或快走",
+              "duration_min": 30,
+              "note": "心率控制在最大心率的 60%~70%"
+            },
+            {
+              "day": "周三",
+              "activity": "慢跑 + 间歇跑",
+              "duration_min": 35,
+              "note": "间歇 1 分钟快跑 + 2 分钟恢复 × 6 组"
+            },
+            {
+              "day": "周五",
+              "activity": "游泳或骑行",
+              "duration_min": 40,
+              "note": "低冲击关节友好"
+            },
+            {
+              "day": "周日",
+              "activity": "长距离慢跑",
+              "duration_min": 45,
+              "note": "保持可对话强度"
+            }
+          ],
+          "warmup": "运动前 5~8 分钟动态热身（关节活动 + 慢跑）",
+          "cooldown": "运动后 5 分钟拉伸"
+        },
+        "rule": "aerobic_weak"
+      },
+      "is_applied": 0
+    },
+    {
+      "student_id": 1,
+      "prediction_id": null,
+      "recommend_type": "exercise",
+      "title": "柔韧与力量强化",
+      "content": "{\n  \"title\": \"柔韧与力量强化（示例）\",\n  \"daily_outline\": [\n    {\n      \"day\": \"周二\",\n      \"activity\": \"坐位体前屈专项 + 核心\",\n      \"duration_min\": 25\n    },\n    {\n      \"day\": \"周四\",\n      \"activity\": \"引体/仰卧 + 平板支撑\",\n      \"duration_min\": 30\n    },\n    {\n      \"day\": \"周六\",\n      \"activity\": \"瑜伽或拉伸课\",\n      \"duration_min\": 40\n    }\n  ]\n}",
+      "priority": 6,
+      "score": 0.7,
+      "meta_json": {
+        "plan": {
+          "title": "柔韧与力量强化（示例）",
+          "daily_outline": [
+            {
+              "day": "周二",
+              "activity": "坐位体前屈专项 + 核心",
+              "duration_min": 25
+            },
+            {
+              "day": "周四",
+              "activity": "引体/仰卧 + 平板支撑",
+              "duration_min": 30
+            },
+            {
+              "day": "周六",
+              "activity": "瑜伽或拉伸课",
+              "duration_min": 40
+            }
+          ]
+        },
+        "rule": "flex_weak"
+      },
+      "is_applied": 0
+    },
+    {
+      "student_id": 1,
+      "prediction_id": null,
+      "recommend_type": "diet",
+      "title": "饮食控制示例（高 BMI）",
+      "content": "{\n  \"title\": \"饮食控制示例（高 BMI）\",\n  \"breakfast\": \"燕麦 + 低脂奶 + 水煮蛋 1 个；少糖\",\n  \"lunch\": \"米饭半碗 + 清炒蔬菜 + 去皮鸡肉/鱼；少油\",\n  \"dinner\": \"杂粮/薯类 + 豆腐/瘦肉 + 大量蔬菜；睡前 3 小时不加餐\",\n  \"snack\": \"水果 1 份或原味坚果一小把\",\n  \"hydration\": \"每日饮水 1.5~2 L，少含糖饮料\"\n}",
+      "priority": 7,
+      "score": 0.75,
+      "meta_json": {
+        "plan": {
+          "title": "饮食控制示例（高 BMI）",
+          "breakfast": "燕麦 + 低脂奶 + 水煮蛋 1 个；少糖",
+          "lunch": "米饭半碗 + 清炒蔬菜 + 去皮鸡肉/鱼；少油",
+          "dinner": "杂粮/薯类 + 豆腐/瘦肉 + 大量蔬菜；睡前 3 小时不加餐",
+          "snack": "水果 1 份或原味坚果一小把",
+          "hydration": "每日饮水 1.5~2 L，少含糖饮料"
+        },
+        "rule": "bmi_diet"
+      },
+      "is_applied": 0
+    },
+    {
+      "student_id": 1,
+      "prediction_id": null,
+      "recommend_type": "habit",
+      "title": "日常习惯（久坐/作息）",
+      "content": "{\n  \"sleep\": \"尽量 23:00 前入睡，保证 7h+\",\n  \"screen\": \"睡前 1h 减少屏幕蓝光\",\n  \"steps\": \"非运动日每日步数 ≥ 6000\"\n}",
+      "priority": 5,
+      "score": 0.5,
+      "meta_json": {
+        "tips": {
+          "sleep": "尽量 23:00 前入睡，保证 7h+",
+          "screen": "睡前 1h 减少屏幕蓝光",
+          "steps": "非运动日每日步数 ≥ 6000"
+        },
+        "rule": "risk_habit"
+      },
+      "is_applied": 0
+    }
+  ]
+}

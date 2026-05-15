@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.student.health.mapper.RecommendationResultMapper">
+
+    <sql id="BaseColumns">
+        id, student_id AS studentId, prediction_id AS predictionId,
+        recommend_type AS recommendType, title, content, priority, score,
+        meta_json AS metaJson, is_applied AS isApplied, created_at AS createdAt
+    </sql>
+
+    <select id="selectByStudentIdPage" resultType="com.student.health.domain.entity.RecommendationResult">
+        SELECT <include refid="BaseColumns"/>
+        FROM recommendation_results
+        WHERE student_id = #{studentId}
+        ORDER BY created_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="selectByStudentIdAndTypePage" resultType="com.student.health.domain.entity.RecommendationResult">
+        SELECT <include refid="BaseColumns"/>
+        FROM recommendation_results
+        WHERE student_id = #{studentId}
+          AND recommend_type = #{recommendType}
+        ORDER BY created_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <delete id="deleteCreatedBefore">
+        DELETE FROM recommendation_results WHERE created_at &lt; #{cutoff}
+    </delete>
+</mapper>
